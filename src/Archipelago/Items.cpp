@@ -15,7 +15,7 @@ extern HelperFunctions helperFunctions;
 std::shared_ptr<FunctionHook<int32_t, Item[1000], uint32_t, int32_t>> set_item_count;
 std::shared_ptr<FunctionHook<char*, ItemDBEntry*>> find_item_name;
 std::shared_ptr<FunctionHook<char*, ItemDBEntry*>> find_item_description;
-std::shared_ptr<FunctionHook<char, void*>> get_equipment_slots;
+std::shared_ptr<FunctionHook<uint8_t, void*>> get_equipment_slots;
 
 std::unordered_map<ItemID, std::pair<ItemID, ItemID>> progressive_character_map = {
     {ItemID::PROGRESSIVE_CHIKA,{ItemID::CHIKA, ItemID::CHIKA_UPGRADE}},
@@ -169,7 +169,7 @@ char* FindItemDescriptionOverride(ItemDBEntry* item)
     return ItemManager::getInstance().GetItemDescription(item);
 }
 
-char GetEquipSlotsOverride(void* data)
+uint8_t GetEquipSlotsOverride(void* data)
 {
     int8_t slot = *(int8_t*)(*(uint64_t*)((uint64_t)data + 0x570) + 0x1170);
     return ItemManager::getInstance().GetEquipmentSlots(slot);
@@ -195,7 +195,7 @@ void ItemManager::Init(const char* path)
     }
     if (get_equipment_slots == nullptr)
     {
-        get_equipment_slots = std::make_shared<FunctionHook<char, void*>>(GetEquipSlots);
+        get_equipment_slots = std::make_shared<FunctionHook<uint8_t, void*>>(GetEquipSlots);
         get_equipment_slots->Hook(GetEquipSlotsOverride);
     }
 }
@@ -434,7 +434,7 @@ char* ItemManager::GetItemDescription(int64_t item_id)
         return "A mysterious item from another world. Maybe you can return it?";
 }
 
-int8_t ItemManager::GetEquipmentSlots(int8_t slot)
+uint8_t ItemManager::GetEquipmentSlots(int8_t slot)
 {
     SaveData* data = &main_data->current_save;
     if (slot < 10)

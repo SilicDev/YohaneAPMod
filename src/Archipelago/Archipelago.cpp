@@ -454,14 +454,15 @@ void APManager::OnFrame(double delta)
                     });
                 last_area = area;
             }
-            uint64_t flags_struct_ptr = *((uint64_t*)(*((uint64_t*)(*((uint64_t*)flags_struct + 5)) + 1)) + 1);
-            if ((main_data->current_save.game_flags & 1) != 0 || *(uint8_t*)(flags_struct_ptr + 0xCE) != 0)
+            cApplication* app = GetApplication();
+            cGameManager* gameMgr = app->data.data->gameManager;
+            if ((main_data->current_save.game_flags & 1) != 0 || gameMgr->data.flags_struct->in_credits)
             {
                 APManager::getInstance().SendGoal();
             }
             if (deathlink_enabled)
             {
-                bool is_dead = *(uint8_t*)(flags_struct_ptr + 0x360);
+                bool is_dead = gameMgr->data.flags_struct->is_dead;
                 if (!is_dead && !can_send_deathlink)
                 {
                     can_send_deathlink = true;
@@ -474,9 +475,9 @@ void APManager::OnFrame(double delta)
             }
             if (damagelink_enabled)
             {
-                uint64_t yohane_struct_ptr = *((uint64_t*)flags_struct_ptr + 69);
-                uint32_t health = *((uint32_t*)yohane_struct_ptr + 0xA);
-                uint32_t max_health = *((uint32_t*)yohane_struct_ptr + 0xB);
+                cGamePlayerData* player = gameMgr->data.flags_struct->gamePlayerData;
+                uint32_t health = player->data.hp;
+                uint32_t max_health = player->data.max_hp;
                 if (health < last_health && max_health == last_max_health)
                 {
                     SendDamage(last_health - health, "%YOU% let Yohane get hit.");
@@ -661,9 +662,10 @@ void APManager::OnDeathLink(std::string source, std::string cause)
         message += " from " + source;
     }
     helperFunctions.log_info(message.c_str());
-    uint64_t flags_struct_ptr = *((uint64_t*)(*((uint64_t*)(*((uint64_t*)flags_struct + 5)) + 1)) + 1);
-    *(uint8_t*)(flags_struct_ptr + 0x360) = 1;
-    *(uint8_t*)(flags_struct_ptr + 0xCC) = 1;
+    cApplication* app = GetApplication();
+    cGameManager* gameMgr = app->data.data->gameManager;
+    gameMgr->data.flags_struct->is_dead = true;
+    gameMgr->data.flags_struct->area_reload = true;
     can_send_deathlink = false;
 }
 
@@ -679,10 +681,11 @@ void APManager::OnDamageLink(std::string source, uint32_t damage, std::string ca
         message += " from " + source;
     }
     helperFunctions.log_info(message.c_str());
-    uint64_t flags_struct_ptr = *((uint64_t*)(*((uint64_t*)(*((uint64_t*)flags_struct + 5)) + 1)) + 1);
-    uint64_t yohane_struct_ptr = *((uint64_t*)flags_struct_ptr + 69);
-    *((uint32_t*)yohane_struct_ptr + 0xA) = max(*((uint32_t*)yohane_struct_ptr + 0xA) - damage, 0);
-    last_health = *((uint32_t*)yohane_struct_ptr + 0xA);
+    cApplication* app = GetApplication();
+    cGameManager* gameMgr = app->data.data->gameManager;
+    cGamePlayerData* player = gameMgr->data.flags_struct->gamePlayerData;
+    player->data.hp = max((int64_t)player->data.hp - damage, 0);
+    last_health = player->data.hp;
 }
 
 void APManager::SendGoal()

@@ -109,12 +109,12 @@ struct DataArray_t final
 
 	constexpr reference operator[](size_type index)
 	{
-		return addr[index];
+		return ((pointer)addr)[index];
 	}
 
 	constexpr const_reference operator[](size_type index) const
 	{
-		return addr[index];
+		return ((const_pointer)addr)[index];
 	}
 
 	constexpr pointer operator&() const

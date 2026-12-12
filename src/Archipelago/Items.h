@@ -334,7 +334,7 @@ public:
     char* GetItemDescription(ItemDBEntry* item);
     char* GetItemName(int64_t item_id);
     char* GetItemDescription(int64_t item_id);
-    int8_t GetEquipmentSlots(int8_t slot);
+    uint8_t GetEquipmentSlots(int8_t slot);
 
     uint64_t GetProcessedItems() const;
     uint64_t GetMusicalScores() const;

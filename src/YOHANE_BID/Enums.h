@@ -74,6 +74,20 @@ enum class Area: uint8_t
     NUM_AREA,
 };
 
+enum class HorizontalAlignment
+{
+    LEFT,
+    CENTER,
+    RIGHT
+};
+
+enum class VerticalAlignment
+{
+    TOP,
+    CENTER,
+    BOTTOM
+};
+
 namespace IceVariantFlags
 {
     enum IceVariantFlags : uint32_t

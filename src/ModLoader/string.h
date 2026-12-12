@@ -24,16 +24,15 @@ static std::string& trim(std::string& s, const char* whitespace = " \t\n\r\f\v")
 static std::vector<std::string> split(std::string& s, const char* delimiter)
 {
     std::vector<std::string> elems;
-    size_t pos = 0;
-    while (pos < s.size())
+    size_t pos_start = 0;
+    size_t pos_end = 0;
+    size_t delim_len = strlen(delimiter);
+    while ((pos_end = s.find(delimiter, pos_start)) != std::string::npos)
     {
-        if (pos != 0)
-        {
-            pos++;
-        }
-        elems.push_back(s.substr(pos, s.find(delimiter, pos)));
-        pos = s.find(delimiter, pos);
+        elems.push_back(s.substr(pos_start, pos_end - pos_start));
+        pos_start = pos_end + delim_len;
     }
+    elems.push_back(s.substr(pos_start));
     return elems;
 }
 
