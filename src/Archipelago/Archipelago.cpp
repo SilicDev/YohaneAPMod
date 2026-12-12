@@ -118,12 +118,14 @@ bool APManager::Init(const char* path) {
         config = new IniFile(f);
         fclose(f);
     }
-    AP_SetLoggingCallback([](std::string s) { helperFunctions.log_debug((char*)s.c_str()); });
+    AP_SetLoggingCallback([](std::string s) { helperFunctions.log_info((char*)s.c_str()); });
     player_name = config->getString(ap_config_section, "player_name").c_str();
-    AP_Init(config->getString(ap_config_section, "ip").c_str(),
-        gameTitle,
-        player_name.c_str(),
-        config->getString(ap_config_section, "psswrd").c_str());
+    std::string ip = config->getString(ap_config_section, "ip").c_str();
+    if (ip.find_last_of(':') == std::string::npos)
+    {
+        ip += ":38281";
+    }
+    AP_Init(ip.c_str(), gameTitle, player_name.c_str(), config->getString(ap_config_section, "psswrd").c_str());
     delete config;
 
     LocationManager::getInstance().Init(path);
@@ -353,6 +355,7 @@ void APManager::OnFrame(double delta)
                     is_valid_save = false;
                 }
                 is_save_checked = true;
+                AP_SetLoggingCallback([](std::string s) { helperFunctions.log_debug((char*)s.c_str()); });
             }
             if (!IsValidated())
             {
