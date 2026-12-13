@@ -6,7 +6,8 @@ Archipelago randomizer for YOHANE THE PARHELION -BLAZE in the DEEPBLUE-
 ### Setup
 
 Download the zip from [Releases](https://github.com/SilicDev/YohaneAPMod/releases/latest) and place its contents in 
-`<path_to_game.exe>/.mods/YohaneAPMod`. Manually copy the APCpp.dll so it is next to the game.exe or run the ```CopyAPCppDll.bat```
+`<path_to_game.exe>/.mods/YohaneAPMod`. Alternatively use the [HanamaruModManager](https://github.com/SilicDev/YohaneBIDModLoader/tree/master) to install it for you.
+Manually copy the APCpp.dll so it is next to the game.exe or run the ```CopyAPCppDll.bat```
 to move it to a position the game can find it in.
 Add the mods's folder name to the modloader's active_mods in `.mods/.modloader/config.ini` to make the game load the mod.
 Enter your connection details in the included config.ini and you are good to go.
