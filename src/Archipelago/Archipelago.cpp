@@ -374,7 +374,7 @@ void APManager::OnFrame(double delta)
                 switch (msg->type)
                 {
                 case AP_MessageType::Plaintext:
-                    helperFunctions.log_info(msg->text.c_str());
+                    helperFunctions.log_info(SanitizeStringForLog(msg->text).c_str());
                     break;
                 case AP_MessageType::ItemSend:
                     helperFunctions.log_info("%s sent %s to %s",
@@ -396,10 +396,10 @@ void APManager::OnFrame(double delta)
                         ((AP_HintMessage*)msg)->checked ? "<color/lightgreen>True</color>" : "<color/red>False</color>");
                     break;
                 case AP_MessageType::Chat:
-                    helperFunctions.log_info("%s: %s", FormatPlayerNameForLog(((AP_ChatMessage*)msg)->player).c_str(), ((AP_ChatMessage*)msg)->message.c_str());
+                    helperFunctions.log_info("%s: %s", FormatPlayerNameForLog(((AP_ChatMessage*)msg)->player).c_str(), SanitizeStringForLog(((AP_ChatMessage*)msg)->message).c_str());
                     break;
                 case AP_MessageType::ServerChat:
-                    helperFunctions.log_info("<color/white>Server</color>: %s", ((AP_ServerChatMessage*)msg)->message.c_str());
+                    helperFunctions.log_info("<color/white>Server</color>: %s", SanitizeStringForLog(((AP_ServerChatMessage*)msg)->message).c_str());
                     break;
                 }
                 AP_ClearLatestMessage();
@@ -1185,8 +1185,15 @@ void APManager::ProcessInformationCmd(std::string args)
     }
 }
 
+std::string APManager::SanitizeStringForLog(std::string& text)
+{
+    text = ReplaceAll(ReplaceAll(text, ">", "&gt;"), "<", "&lt;");
+    return text;
+}
+
 std::string APManager::FormatPlayerNameForLog(std::string& player)
 {
+    player = SanitizeStringForLog(player);
     if (player == player_name)
     {
         player = "<color/pink>" + player + "</color>";
@@ -1200,7 +1207,7 @@ std::string APManager::FormatPlayerNameForLog(std::string& player)
 
 std::string APManager::FormatNetworkItemForLog(AP_NetworkItem& item)
 {
-    std::string item_name = item.itemName;
+    std::string item_name = SanitizeStringForLog(item.itemName);
     if (item.flags == AP::FILLER)
     {
         item_name = "<color/cyan>" + item_name + "</color>";

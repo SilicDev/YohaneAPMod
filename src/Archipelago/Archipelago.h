@@ -110,6 +110,8 @@ public:
     void ProcessInventoryCmd(std::string args);
     void ProcessInformationCmd(std::string args);
 
+    std::string SanitizeStringForLog(std::string& text);
+
     std::string FormatPlayerNameForLog(std::string& player);
     std::string FormatNetworkItemForLog(AP_NetworkItem& item);
 private:
