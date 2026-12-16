@@ -19,5 +19,5 @@ struct cGamePlayerData : IceTSharedInstance<cGamePlayerData>
 
 struct cGamePlayerData_vftable
 {
-    cGamePlayerData* (*scalar_deleting_destructor)(cGamePlayerData*, uint32_t flags);
+    cGamePlayerData* (*destructor)(cGamePlayerData*, uint32_t flags);
 };

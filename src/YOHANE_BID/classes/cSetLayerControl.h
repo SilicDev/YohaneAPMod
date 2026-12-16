@@ -22,7 +22,7 @@ struct cSetLayerControl //: IceTSharedInstance<IceObject>
 struct cSetLayerControl_vftable_IceObjectBase
 {
     IceDTI* (*getIceDTI)(cSetLayerControl*);
-    cSetLayerControl* (*scalar_deleting_destructor)(cSetLayerControl*, uint32_t flags);
+    cSetLayerControl* (*destructor)(cSetLayerControl*, uint32_t flags);
     void (*vfunction3)(cSetLayerControl*);
 };
 

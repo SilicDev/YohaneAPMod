@@ -5,6 +5,7 @@
 #include "../ModLoader/Memory.h"
 #include "Structs.h"
 #include "classes/cApplication.h"
+#include "classes/IceSoundEng.h"
 
 DataArrayPointer(LootTable*, loot_tables, (0xe28650 + base), 99);
 DataArrayPointer(YenLootTable*, yen_loot_tables, (0xe28970 + base), 8);

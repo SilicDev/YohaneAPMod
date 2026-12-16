@@ -242,6 +242,14 @@ struct IceVariant {
 };
 #pragma pack()
 
+struct TimeStruct
+{
+    bool is_precise;
+    LARGE_INTEGER performance_counter;
+    DWORD time;
+    LARGE_INTEGER performance_frequency;
+};
+
 template<typename T>
 struct IceTSharedInstance // probably does some magic to prevent deadlocks
 {
@@ -258,35 +266,4 @@ struct IceTSingleton: IceSingletonBase
 {
     T data;
 };
-
-#pragma pack(1)
-struct IceSoundEng
-{
-    int64_t* field_0x0;
-    uint8_t data_0x08[0xa4];
-    float field_0xac;
-    uint8_t data_0xb0[0x8];
-    int64_t field_0xb8;
-    uint8_t data_0xc0[0x24];
-    float field_0xe4;
-    uint8_t data_0xe8[0x8];
-    int64_t field_0xf0;
-    uint8_t data_0xf8[0x8];
-    float field_0x100;
-    uint8_t data_0x104[0x8];
-    int64_t field_0x10c;
-    uint8_t data_0x114[0x8];
-    float field_0x11c;
-    uint8_t data_0x120[0x8];
-    int64_t field_0x128;
-    uint8_t data_0x130[0x8];
-    float field_0x138;
-    uint8_t data_0x13c[0x8];
-    int64_t field_0x144;
-    uint8_t data_0x14c[0x8];
-    float field_0x154;
-    uint8_t data_0x158[0x8];
-    int64_t field_0x160;
-};
-#pragma pack()
 
