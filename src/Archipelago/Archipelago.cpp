@@ -125,7 +125,7 @@ bool APManager::Init(const char* path) {
     {
         ip += ":38281";
     }
-    AP_Init(ip.c_str(), gameTitle, player_name.c_str(), config->getString(ap_config_section, "psswrd").c_str());
+    AP_Init(ip.c_str(), gameTitle, player_name.c_str(), config->getString(ap_config_section, "psswd").c_str());
     delete config;
 
     LocationManager::getInstance().Init(path);
