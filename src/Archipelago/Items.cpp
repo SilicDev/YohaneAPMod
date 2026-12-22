@@ -211,7 +211,7 @@ void ItemManager::OnFrame(double delta)
         //helperFunctions.log_debug("Received %s: (%d|%d)", APManager::getInstance().GetItemName(item_id), items_received, items_processed);
         if (items_received > items_processed)
         {
-            AddItemCount(main_data->current_save.inventory, item_id, 1);
+            AddItemCount(main_data->current_save.inventory, (uint32_t)item_id, 1);
             if (notify)
                 DisplayMessage(APManager::getInstance().GetItemName(item_id));
             items_processed++;
@@ -320,7 +320,7 @@ uint32_t ItemManager::SetItemCount(int64_t item_id, uint32_t amount)
     }
     else if (item_id < 1000)
     {
-        out = set_item_count->CallOriginal(main_data->current_save.inventory, item_id, amount);
+        out = set_item_count->CallOriginal(main_data->current_save.inventory, (uint32_t)item_id, amount);
     }
     if (item_id >= (int64_t)ItemID::PROGRESSIVE_CHIKA && item_id <= (int64_t)ItemID::PROGRESSIVE_MARI)
     {
@@ -454,7 +454,7 @@ uint64_t ItemManager::GetMusicalScores() const
     return musical_scores;
 }
 
-std::unordered_map<int64_t, uint64_t>& ItemManager::GetReceivedItems()
+std::unordered_map<int64_t, uint32_t>& ItemManager::GetReceivedItems()
 {
     return received_items;
 }
@@ -472,7 +472,7 @@ void ItemManager::SetMusicalScores(uint64_t musical_scores)
 std::string ItemManager::FormatDescription(std::string desc)
 {
     // might need a more complex check for colours
-    for (int i = 0x30; i < desc.size(); i += 0x30)
+    for (size_t i = 0x30; i < desc.size(); i += 0x30)
     {
         i = desc.find_last_of(' ', i) + 1;
         desc.insert(i, "\n");

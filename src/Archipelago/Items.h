@@ -338,7 +338,7 @@ public:
 
     uint64_t GetProcessedItems() const;
     uint64_t GetMusicalScores() const;
-    std::unordered_map<int64_t, uint64_t>& GetReceivedItems();
+    std::unordered_map<int64_t, uint32_t>& GetReceivedItems();
 
     void SetProcessedItems(uint64_t items);
     void SetMusicalScores(uint64_t musical_scores);
@@ -350,6 +350,6 @@ private:
 
     uint64_t musical_scores = 0;
 
-    std::unordered_map<int64_t, uint64_t> received_items;
+    std::unordered_map<int64_t, uint32_t> received_items;
     std::queue<std::pair<int64_t, bool>> item_queue;
 };

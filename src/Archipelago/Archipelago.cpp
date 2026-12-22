@@ -216,7 +216,7 @@ void APManager::LoadAPSave()
             auto& received = ItemManager::getInstance().GetReceivedItems();
             for (auto item : value["custom_items"].getMemberNames())
             {
-                received[std::stoll(item)] = value["custom_items"][item].asUInt64();
+                received[std::stoll(item)] = value["custom_items"][item].asUInt();
             }
             if (player_name != value["playername"].asString())
             {
@@ -533,7 +533,7 @@ void APManager::OnLocationInfo(std::vector<AP_NetworkItem> location_info)
             {
                 if (item.item < item_db.stats->max)
                 {
-                    (item_create_db.data + (item.location - 700))->result_id = item.item;
+                    (item_create_db.data + (item.location - 700))->result_id = (uint32_t)item.item;
                     item_data[item.location] = {
                         item.location,
                         std::to_string(item.location - 700) + ") " + item.itemName,
@@ -546,7 +546,7 @@ void APManager::OnLocationInfo(std::vector<AP_NetworkItem> location_info)
                 }
                 else
                 {
-                    (item_create_db.data + (item.location - 700))->result_id = item.location;
+                    (item_create_db.data + (item.location - 700))->result_id = (uint32_t)item.location;
                     item_data[item.location] = {
                         item.location,
                         std::to_string(item.location - 700) + ") " + item.itemName,
@@ -560,7 +560,7 @@ void APManager::OnLocationInfo(std::vector<AP_NetworkItem> location_info)
             }
             else
             {
-                (item_create_db.data + (item.location - 700))->result_id = item.location;
+                (item_create_db.data + (item.location - 700))->result_id = (uint32_t)item.location;
                 item_data[item.location] = {
                     item.location,
                     std::to_string(item.location - 700) + ") " + item.playerName + "'s " + item.itemName,
@@ -855,28 +855,28 @@ void APManager::ParseRecipeData(std::string recipes)
     Json::Value value;
     reader.parse(recipes, value);
     recipes = value.asString();
-    for (int i = 1; i < item_create_db.stats->max; i++)
+    for (uint32_t i = 1; i < item_create_db.stats->max; i++)
     {
         ItemCreateDBEntry& entry = item_create_db.data[i];
-        uint16_t ingredient = byteswap(std::stoul(recipes.substr(0, 4), nullptr, 16));
+        uint16_t ingredient = byteswap((uint16_t)std::stoul(recipes.substr(0, 4), nullptr, 16));
         uint32_t id = ingredient & 0x3FF;
         uint32_t amount = (ingredient & 0xFC00) >> 10;
         entry.ingredient1_id = id;
         entry.ingredient1_count = amount;
 
-        ingredient = byteswap(std::stoul(recipes.substr(4, 4), nullptr, 16));
+        ingredient = byteswap((uint16_t)std::stoul(recipes.substr(4, 4), nullptr, 16));
         id = ingredient & 0x3FF;
         amount = (ingredient & 0xFC00) >> 10;
         entry.ingredient2_id = id;
         entry.ingredient2_count = amount;
 
-        ingredient = byteswap(std::stoul(recipes.substr(8, 4), nullptr, 16));
+        ingredient = byteswap((uint16_t)std::stoul(recipes.substr(8, 4), nullptr, 16));
         id = ingredient & 0x3FF;
         amount = (ingredient & 0xFC00) >> 10;
         entry.ingredient3_id = id;
         entry.ingredient3_count = amount;
 
-        ingredient = byteswap(std::stoul(recipes.substr(12, 4), nullptr, 16));
+        ingredient = byteswap((uint16_t)std::stoul(recipes.substr(12, 4), nullptr, 16));
         id = ingredient & 0x3FF;
         amount = (ingredient & 0xFC00) >> 10;
         entry.ingredient4_id = id;
@@ -929,7 +929,7 @@ void APManager::ParseHintTypes(std::string hints)
 {
     Json::Value value;
     reader.parse(hints, value);
-    for (int i = 0; i < value.size(); i++)
+    for (uint32_t i = 0; i < value.size(); i++)
     {
         std::string hint = value[i].asString();
         if (hint == "AP")
@@ -947,9 +947,9 @@ void APManager::ParseUpgradeHints(std::string hints)
 {
     Json::Value value;
     reader.parse(hints, value);
-    for (int i = 0; i < value.size(); i++)
+    for (uint32_t i = 0; i < value.size(); i++)
     {
-        for (int j = 0; j < value[i].size(); j++)
+        for (uint32_t j = 0; j < value[i].size(); j++)
         {
             upgrade_hints[i].insert({ value[i][j][0].asInt(), value[i][j][1].asInt64() });
         }
@@ -1160,7 +1160,7 @@ void APManager::ProcessInventoryCmd(std::string args)
     for (auto& item : items)
     {
         char buf[0x100] = { 0 };
-        sprintf_s(buf, 0x100, "%s (%lld), ", GetItemName(item.first), item.second);
+        sprintf_s(buf, 0x100, "%s (%d), ", GetItemName(item.first), item.second);
         message += buf;
     }
     helperFunctions.log_info(message.c_str());
